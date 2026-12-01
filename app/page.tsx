@@ -108,7 +108,7 @@ export default function Home() {
               <a className="button button-dark" href="#projects">Explore my work <ArrowUpRight size={16} /></a>
 <a
   className="text-link"
-  href="/DAVID-CHRISTIAN-LIE-CV.pdf"
+  href="/David-Christian-Lie-CV.pdf"
   download
 >
   Download CV <Download size={15} />
