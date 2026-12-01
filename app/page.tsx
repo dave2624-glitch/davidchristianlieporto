@@ -93,7 +93,7 @@ export default function Home() {
         </button>
         <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
           {navItems.map(item => <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}
-          <a className="nav-cta" href="/David-Christian-Lie-CV.pdf" download><Download size={14} /> Download CV</a>
+          <a className="nav-cta" href="/David-Christian-Lie-CV.pdf" download><Download size={15} /> Download CV</a>
         </nav>
       </header>
 
