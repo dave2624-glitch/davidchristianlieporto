@@ -19,7 +19,7 @@ const experiences = [
     tags: ["Customer relations", "Operations", "Teamwork"]
   }
   {
-    period: "Entrepreneurship","February 2025 - July 2025"
+    period: "February 2025 - July 2025"
     role: "Founder & Manager",
     company: "Cheeseoria",
     description: "Managed an independent food business, developing practical experience in product planning, business operations, and day-to-day decision-making.",
