@@ -19,9 +19,9 @@ const experiences = [
     tags: ["Customer relations", "Operations", "Teamwork"]
   },
   {
-    period: "Entrepreneurship",
+    period: "Entrepreneurship","February 2025 - July 2025"
     role: "Founder & Manager",
-    company: "Cheesecuit",
+    company: "Cheeseoria",
     description: "Managed an independent food business, developing practical experience in product planning, business operations, and day-to-day decision-making.",
     tags: ["Business operations", "Product development", "Management"]
   },
