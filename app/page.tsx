@@ -18,7 +18,7 @@ const experiences = [
     description: "Built hands-on experience in customer communication, daily operations, service quality, and collaborative work in a fast-paced coffee environment.",
     tags: ["Customer relations", "Operations", "Teamwork"]
   }
- {
+{
   period: "February 2025 - July 2025",
   role: "Founder & Manager",
   company: "Cheeseoria",
