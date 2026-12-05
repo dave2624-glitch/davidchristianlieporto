@@ -24,7 +24,7 @@ const experiences = [
     company: "Cheeseoria",
     description: "Managed an independent food business, developing practical experience in product planning, business operations, and day-to-day decision-making.",
     tags: ["Business operations", "Product development", "Management"]
-  },
+  };
   {
     period: "Entrepreneurship",
     role: "Founder & Manager",
