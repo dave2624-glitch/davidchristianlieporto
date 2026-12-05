@@ -17,7 +17,7 @@ const experiences = [
     company: "Ruaya Coffee",
     description: "Built hands-on experience in customer communication, daily operations, service quality, and collaborative work in a fast-paced coffee environment.",
     tags: ["Customer relations", "Operations", "Teamwork"]
-  },
+  }
   {
     period: "Entrepreneurship","February 2025 - July 2025"
     role: "Founder & Manager",
