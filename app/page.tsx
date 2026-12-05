@@ -12,25 +12,25 @@ const navItems = ["About", "Experience", "Projects", "Skills", "Contact"];
 
 const experiences = [
   {
-    period: "Professional experience",
-    role: "Barista",
-    company: "Ruaya Coffee",
-    description: "Built hands-on experience in customer communication, daily operations, service quality, and collaborative work in a fast-paced coffee environment.",
-    tags: ["Customer relations", "Operations", "Teamwork"]
-  }
-{
-  period: "Entrepreneuship",
-  role: "Founder & Manager",
-  company: "Cheeseoria",
-  description: "Managed an independent food business, developing practical experience in product planning, business operations, and day-to-day decision-making.",
-  tags: ["Business Operations", "Product Development", "Management"]
+  period: "January 2026 - Present",
+  role: "Barista",
+  company: "Ruaya Coffee",
+  description: "Built hands-on experience in customer communication, daily operations, service quality, and collaborative work in a fast-paced coffee environment.",
+  tags: ["Customer Relations", "Operations", "Teamwork"]
 },
+ {
+    period: "February 2025 - July 2025",
+    role: "Founder & Manager",
+    company: "Cheeseoria",
+    description: "Managed an independent food business, developing practical experience in product planning, business operations, and day-to-day decision-making.",
+    tags: ["Business Operations", "Product Development", "Management"]
+  },
   {
-    period: "Entrepreneurship",
+    period: "July 2025 - September 2025",
     role: "Founder & Manager",
     company: "Banabite",
     description: "Worked across business development and operational activities, translating ideas into products and managing the practical needs of a small business.",
-    tags: ["Entrepreneurship", "Business development", "Execution"]
+    tags: ["Entrepreneurship", "Business Development", "Execution"]
   }
 ];
 
