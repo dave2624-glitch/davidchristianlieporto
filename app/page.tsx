@@ -46,9 +46,9 @@ export default function Home() {
         <About />
         <Experience />
         <Projects />
+        <Certifications />
         <Skills />
         <Highlights />
-        <Certifications />
         <Contact />
       </main>
       <Footer />

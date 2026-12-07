@@ -9,8 +9,8 @@ export const navItems: readonly NavItem[] = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
   { id: "certifications", label: "Certifications" },
+  { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -25,7 +25,7 @@ export const hero = {
     { label: "Based in", value: "Semarang, Indonesia" },
     { label: "Education", value: "Universitas Dian Nuswantoro" },
     { label: "Field", value: "Communication Science" },
-    { label: "Graduation", value: "Expected 2028" },
+    { label: "Current status", value: "5th Semester" },
   ],
 } as const;
 
@@ -85,9 +85,9 @@ export const about = {
   ],
   facts: [
     { label: "Degree", value: "Bachelor of Communication Science, Universitas Dian Nuswantoro (UDINUS), Semarang" },
-    { label: "Expected graduation", value: "2028" },
+    { label: "Current status", value: "5th Semester" },
     { label: "GPA", value: "3.50" },
-    { label: "Languages", value: "Indonesian (native), English (basic conversation)" },
+    { label: "Languages", value: "Indonesian (native), English (medium level), Mandarin (passive)" },
   ],
 } as const;
 
@@ -300,8 +300,8 @@ export const highlights = {
 } as const;
 
 export const contact = {
-  lead: "Open to internship opportunities, professional collaborations, and new experiences.",
-  cta: "Have a project or opportunity?",
+  lead: "Seeking professional opportunities to apply my skills, contribute to business growth, and develop my career.",
+  cta: "Have a career opportunity for me?",
 } as const;
 
 export type Certification = {

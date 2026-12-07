@@ -6,7 +6,7 @@ export function Certifications() {
   return (
     <Section
       id="certifications"
-      folio="06"
+      folio="04"
       label="Certifications"
       tone="alt"
       title={["Verified training", "& credentials."]}

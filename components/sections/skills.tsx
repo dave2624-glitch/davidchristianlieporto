@@ -6,9 +6,8 @@ export function Skills() {
   return (
     <Section
       id="skills"
-      folio="04"
+      folio="05"
       label="Capabilities"
-      tone="alt"
       title={["Skills shaped by", "real experience."]}
     >
       <div className="skills-grid">

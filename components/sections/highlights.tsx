@@ -6,8 +6,9 @@ export function Highlights() {
   return (
     <Section
       id="highlights"
-      folio="05"
+      folio="06"
       label="Highlights"
+      tone="alt"
       title={["Experience that", "moves things forward."]}
     >
       <div className="statement-block" data-reveal>
