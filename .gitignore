@@ -16,3 +16,6 @@ next-env.d.ts
 
 # local env
 .env*.local
+
+.vercel
+.env*
