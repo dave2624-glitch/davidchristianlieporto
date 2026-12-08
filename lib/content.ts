@@ -131,10 +131,10 @@ export const experiences: readonly Experience[] = [
     tags: ["Entrepreneurship", "Business Development", "Execution"],
   },
   {
-    id: "cheesecuit",
+    id: "cheeseoria",
     period: "February 2025 – July 2025",
     role: "Owner & Business Manager",
-    company: "Cheesecuit",
+    company: "Cheeseoria",
     description:
       "Managed an independent food business, developing practical experience in product planning, business operations, and day-to-day decision-making.",
     highlights: [
@@ -236,6 +236,7 @@ export const projects: readonly Project[] = [
     category: "Public relations · Knowledge sharing",
     title: "Public Lecture with RS Telogorejo",
     localTitle: "Koneksi Talk · Kuliah Umum / Open Class",
+    meta: "December 2026 · Communication Science, UDINUS",
     role: "Event Moderator & Organizing Committee",
     images: [
       {
@@ -259,6 +260,7 @@ export const projects: readonly Project[] = [
     ],
     description:
       "A professional discussion exploring public relations in healthcare, international career opportunities, English communication, and professional readiness.",
+    figures: [{ value: "63", label: "event participants" }],
     contribution:
       "Supported the event through moderation and coordination with speakers and the organizing team.",
     skills: ["Moderation", "Professional communication", "Coordination"],

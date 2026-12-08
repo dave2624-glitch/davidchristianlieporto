@@ -999,6 +999,10 @@ ul {
   border-bottom: 1px solid var(--rule);
 }
 
+.figures[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .figures[data-count="4"] {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
