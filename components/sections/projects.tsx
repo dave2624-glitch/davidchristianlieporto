@@ -43,7 +43,11 @@ function ProjectCard({ project }: { project: Project }) {
         <p className="project-desc">{project.description}</p>
 
         {project.figures ? (
-          <ul className="figures" aria-label={`Key figures for ${project.title}`}>
+          <ul
+            className="figures"
+            data-count={project.figures.length}
+            aria-label={`Key figures for ${project.title}`}
+          >
             {project.figures.map((figure) => (
               <li key={figure.label}>
                 <p className="figure-value">{figure.value}</p>

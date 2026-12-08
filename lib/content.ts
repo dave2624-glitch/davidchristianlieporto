@@ -197,6 +197,7 @@ export const projects: readonly Project[] = [
     figures: [
       { value: "105", label: "workshop participants" },
       { value: "16", label: "team members led" },
+      { value: "7", label: "media publications" },
       { value: "IDR 1.5M", label: "cash sponsorship secured" },
     ],
     details: [
