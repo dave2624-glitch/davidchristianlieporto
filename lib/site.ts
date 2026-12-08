@@ -20,7 +20,7 @@ export const site = {
    * "https://www.linkedin.com/in/your-handle/"). While this is empty the
    * LinkedIn link is hidden everywhere instead of pointing to a placeholder.
    */
-  linkedin: "" as string,
+  linkedin: "https://www.linkedin.com/in/davidchristianlie/" as string,
   cv: { href: "/David-Christian-Lie-CV.pdf", filename: "David-Christian-Lie-CV.pdf" },
   photo: {
     src: "/images/profile.jpeg",
