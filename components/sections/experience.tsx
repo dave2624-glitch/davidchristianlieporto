@@ -1,3 +1,4 @@
+import { ArrowUpRight, Film } from "lucide-react";
 import { Bullets, Section, Tags } from "@/components/section";
 import { experiences } from "@/lib/content";
 
@@ -20,6 +21,23 @@ export function Experience() {
               <h3 className="exp-role">{exp.role}</h3>
               <p className="exp-desc">{exp.description}</p>
               <Bullets items={exp.highlights} />
+              {exp.media?.length ? (
+                <div className="exp-media">
+                  {exp.media.map((item) => (
+                    <a
+                      key={item.href}
+                      className="btn btn-secondary btn-sm"
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Film size={16} aria-hidden="true" />
+                      {item.label}
+                      <ArrowUpRight className="arrow" size={16} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              ) : null}
               <Tags items={exp.tags} />
             </div>
           </article>

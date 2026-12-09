@@ -98,6 +98,7 @@ export type Experience = {
   company: string;
   description: string;
   highlights: readonly string[];
+  media?: readonly { label: string; href: string }[];
   tags: readonly string[];
 };
 
@@ -128,6 +129,12 @@ export const experiences: readonly Experience[] = [
       "Surveyed 16 respondents in Wonosobo within one day.",
       "Recorded, compiled, and verified responses using Google Forms.",
       "Reported the results to UDINUS.",
+    ],
+    media: [
+      {
+        label: "Watch After Movie",
+        href: "https://drive.google.com/file/d/1srkH_PIOmITMaWBR-86aasF0Vt2Dhwyh/view?usp=sharing",
+      },
     ],
     tags: ["Data Collection", "Field Research", "Attention to Detail"],
   },
