@@ -118,6 +118,20 @@ export const experiences: readonly Experience[] = [
     tags: ["Customer Relations", "Operations", "Teamwork"],
   },
   {
+    id: "satria-brand-award",
+    period: "November 2026",
+    role: "Field Surveyor, Satria Brand Award",
+    company: "Universitas Dian Nuswantoro (UDINUS) × Suara Merdeka Network",
+    description:
+      "Collected respondent data in Wonosobo for the Satria Brand Award, a collaboration between UDINUS and Suara Merdeka Network, with a focus on accurate recording and verification in the field.",
+    highlights: [
+      "Surveyed 16 respondents in Wonosobo within one day.",
+      "Recorded, compiled, and verified responses using Google Forms.",
+      "Reported the results to UDINUS.",
+    ],
+    tags: ["Data Collection", "Field Research", "Attention to Detail"],
+  },
+  {
     id: "banabite",
     period: "July 2025 – September 2026",
     role: "Owner & Business Manager",
