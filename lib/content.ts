@@ -121,7 +121,7 @@ export const experiences: readonly Experience[] = [
   {
     id: "satria-brand-award",
     period: "November 2026",
-    role: "Field Surveyor, Satria Brand Award",
+    role: "Surveyor, Satria Brand Award",
     company: "Universitas Dian Nuswantoro (UDINUS) × Suara Merdeka Network",
     description:
       "Collected respondent data in Wonosobo for the Satria Brand Award, a collaboration between UDINUS and Suara Merdeka Network, with a focus on accurate recording and verification in the field.",
