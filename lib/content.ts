@@ -86,7 +86,7 @@ export const about = {
   facts: [
     { label: "Degree", value: "Bachelor of Communication Science, Universitas Dian Nuswantoro (UDINUS), Semarang" },
     { label: "Current status", value: "5th Semester" },
-    { label: "GPA", value: "3.50" },
+    { label: "GPA", value: "3.47" },
     { label: "Languages", value: "Indonesian (native), English (medium level), Mandarin (passive)" },
   ],
 } as const;
