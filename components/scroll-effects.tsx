@@ -3,10 +3,9 @@
 import { useEffect } from "react";
 
 /**
- * Progressive-enhancement scroll reveal with Soft Stagger + Blur Reveal.
- * Content is fully visible by default (no JavaScript, reduced motion, print).
- * Once mounted, elements below the fold reveal smoothly with opacity, vertical slide,
- * subtle blur-clear, and automatic per-batch stagger.
+ * Progressive-enhancement scroll reveal with repeatable Soft Stagger + Blur Reveal.
+ * Elements animate in whenever they enter the viewport and reset cleanly once they
+ * scroll completely out of view, so scrolling down (or back up) replays the reveal.
  */
 export function ScrollEffects() {
   useEffect(() => {
@@ -17,13 +16,10 @@ export function ScrollEffects() {
     if (items.length === 0) return;
 
     const viewportHeight = window.innerHeight;
-    const pending: HTMLElement[] = [];
     for (const el of items) {
-      // Anything already on or above the screen is shown immediately without transition.
-      if (el.getBoundingClientRect().top < viewportHeight * 0.96) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < viewportHeight * 0.96 && rect.bottom > 0) {
         el.setAttribute("data-revealed", "");
-      } else {
-        pending.push(el);
       }
     }
 
@@ -33,20 +29,28 @@ export function ScrollEffects() {
     const observer = new IntersectionObserver(
       (entries) => {
         let batchIdx = 0;
+        const vh = window.innerHeight;
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
           const target = entry.target as HTMLElement;
-          if (!target.style.getPropertyValue("--i")) {
-            target.style.setProperty("--i", String(Math.min(batchIdx, 5)));
-            batchIdx += 1;
+          if (entry.isIntersecting) {
+            if (!target.style.getPropertyValue("--i")) {
+              target.style.setProperty("--i", String(Math.min(batchIdx, 4)));
+              batchIdx += 1;
+            }
+            target.setAttribute("data-revealed", "");
+          } else {
+            const rect = entry.boundingClientRect;
+            // Reset only when completely outside the viewport so visible cards never flicker.
+            if (rect.top >= vh || rect.bottom <= 0) {
+              target.removeAttribute("data-revealed");
+            }
           }
-          target.setAttribute("data-revealed", "");
-          observer.unobserve(target);
         }
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -4% 0px", threshold: 0.04 },
     );
-    pending.forEach((el) => observer.observe(el));
+
+    items.forEach((el) => observer.observe(el));
 
     return () => {
       observer.disconnect();
