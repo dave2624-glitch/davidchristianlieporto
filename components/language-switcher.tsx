@@ -53,7 +53,7 @@ function FlagIcon({ lang }: { lang: Language }) {
   );
 }
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ hidden = false }: { hidden?: boolean }) {
   const { lang, t, cycleLanguage } = useLanguage();
   const [fading, setFading] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -85,6 +85,7 @@ export function LanguageSwitcher() {
     <button
       type="button"
       className="lang-circle-btn"
+      data-hidden={hidden ? "true" : "false"}
       onClick={handleSwitch}
       aria-label={t.ui.switchLanguageAria}
       title={lang.toUpperCase()}

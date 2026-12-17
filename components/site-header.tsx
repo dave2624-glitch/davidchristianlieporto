@@ -19,6 +19,7 @@ export function SiteHeader() {
   const { t } = useLanguage();
   const [activeId, setActiveId] = useState<string>("home");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [hidden, setHidden] = useState(false);
   const [indicator, setIndicator] = useState<IndicatorState>({
     left: 0,
     width: 0,
@@ -28,6 +29,7 @@ export function SiteHeader() {
 
   const navRef = useRef<HTMLElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const lastScrollYRef = useRef(0);
 
   const targetId = hoveredId ?? activeId;
 
@@ -98,14 +100,32 @@ export function SiteHeader() {
 
     elements.forEach((el) => observer.observe(el));
 
-    const onScrollTop = () => {
-      if (window.scrollY < 48) setActiveId("home");
+    lastScrollYRef.current = window.scrollY;
+
+    const onScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      if (currentY < 48) setActiveId("home");
+
+      if (currentY < 80) {
+        setHidden(false);
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      const delta = currentY - lastScrollYRef.current;
+      if (delta > 8) {
+        setHidden(true);
+        lastScrollYRef.current = currentY;
+      } else if (delta < -6) {
+        setHidden(false);
+        lastScrollYRef.current = currentY;
+      }
     };
-    window.addEventListener("scroll", onScrollTop, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", onScrollTop);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
@@ -131,7 +151,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" data-hidden={hidden ? "true" : "false"}>
         <nav
           ref={navRef}
           className="floating-pill"
@@ -174,7 +194,7 @@ export function SiteHeader() {
           </ul>
         </nav>
       </header>
-      <LanguageSwitcher />
+      <LanguageSwitcher hidden={hidden} />
     </>
   );
 }
