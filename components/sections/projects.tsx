@@ -3,11 +3,15 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useLanguage } from "@/components/language-provider";
 import { Bullets, Section, Tags } from "@/components/section";
 import { projects, type Project } from "@/lib/content";
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const { t } = useLanguage();
+  const tr = t.projects[index] ?? project;
   const headingId = `${project.id}-title`;
+
   return (
     <article id={project.id} className="project" aria-labelledby={headingId} data-reveal>
       <div className="project-header">
@@ -15,13 +19,13 @@ function ProjectCard({ project }: { project: Project }) {
           {project.number}
         </p>
         <div className="project-heading">
-          <p className="project-category">{project.category}</p>
+          <p className="project-category">{tr.category}</p>
           <h3 id={headingId} className="project-title">
-            {project.title}
+            {tr.title}
           </h3>
-          {project.localTitle ? <p className="project-local">{project.localTitle}</p> : null}
-          {project.meta ? <p className="project-meta">{project.meta}</p> : null}
-          <p className="project-role">{project.role}</p>
+          {tr.localTitle ? <p className="project-local">{tr.localTitle}</p> : null}
+          {tr.meta ? <p className="project-meta">{tr.meta}</p> : null}
+          <p className="project-role">{tr.role}</p>
         </div>
       </div>
 
@@ -29,7 +33,7 @@ function ProjectCard({ project }: { project: Project }) {
         <div
           className="project-gallery"
           data-count={project.images.length}
-          aria-label={`Event documentation for ${project.title}`}
+          aria-label={`Event documentation for ${tr.title}`}
         >
           {project.images.map((image) => (
             <figure key={image.src} className="project-photo">
@@ -46,15 +50,15 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       ) : null}
 
-      <p className="project-desc">{project.description}</p>
+      <p className="project-desc">{tr.description}</p>
 
-      {project.figures ? (
+      {tr.figures ? (
         <ul
           className="figures"
-          data-count={project.figures.length}
-          aria-label={`Key figures for ${project.title}`}
+          data-count={tr.figures.length}
+          aria-label={`Key figures for ${tr.title}`}
         >
-          {project.figures.map((figure) => (
+          {tr.figures.map((figure) => (
             <li key={figure.label}>
               <p className="figure-value">{figure.value}</p>
               <p className="figure-label">{figure.label}</p>
@@ -63,16 +67,16 @@ function ProjectCard({ project }: { project: Project }) {
         </ul>
       ) : null}
 
-      {project.details ? <Bullets items={project.details} /> : null}
+      {tr.details ? <Bullets items={tr.details} /> : null}
 
       <dl className="contribution">
-        <dt>Contribution</dt>
-        <dd>{project.contribution}</dd>
+        <dt>{t.ui.contribution}</dt>
+        <dd>{tr.contribution}</dd>
       </dl>
 
       {project.coverage?.length ? (
         <div className="coverage">
-          <p className="coverage-label">Media coverage</p>
+          <p className="coverage-label">{t.ui.mediaCoverage}</p>
           <ul className="coverage-list">
             {project.coverage.map((item) => (
               <li key={item.href}>
@@ -89,12 +93,13 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       ) : null}
 
-      <Tags items={project.skills} />
+      <Tags items={tr.skills} />
     </article>
   );
 }
 
 export function Projects() {
+  const { t } = useLanguage();
   const trackRef = useRef<HTMLDivElement>(null);
 
   const scrollTrack = (direction: "prev" | "next") => {
@@ -111,17 +116,17 @@ export function Projects() {
     <Section
       id="projects"
       folio="03"
-      label="Selected projects"
-      title={["Ideas made", "tangible"]}
-      note="Selected experiences that reflect how I approach communication, leadership, and execution."
+      label={t.sections.projects.label}
+      title={t.sections.projects.title}
+      note={t.sections.projects.note}
     >
       <div className="projects-controls">
-        <span className="projects-hint">Scroll horizontally to explore projects</span>
+        <span className="projects-hint">{t.sections.projects.note}</span>
         <div className="projects-nav">
           <button
             type="button"
             className="btn btn-secondary btn-icon"
-            aria-label="Previous project"
+            aria-label={t.ui.previousProject}
             onClick={() => scrollTrack("prev")}
           >
             <ChevronLeft size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -129,7 +134,7 @@ export function Projects() {
           <button
             type="button"
             className="btn btn-secondary btn-icon"
-            aria-label="Next project"
+            aria-label={t.ui.nextProject}
             onClick={() => scrollTrack("next")}
           >
             <ChevronRight size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -144,8 +149,8 @@ export function Projects() {
         role="region"
         aria-label="Selected projects horizontal list"
       >
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        {projects.map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index} />
         ))}
       </div>
     </Section>

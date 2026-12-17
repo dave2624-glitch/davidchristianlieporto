@@ -1,6 +1,8 @@
+"use client";
+
 import type { CSSProperties } from "react";
+import { useLanguage } from "@/components/language-provider";
 import { Section } from "@/components/section";
-import { about } from "@/lib/content";
 
 function RuleList({ title, items, numbered = false }: { title: string; items: readonly string[]; numbered?: boolean }) {
   return (
@@ -23,25 +25,27 @@ function RuleList({ title, items, numbered = false }: { title: string; items: re
 }
 
 export function About() {
+  const { t } = useLanguage();
+
   return (
     <Section
       id="about"
       folio="01"
-      label="About"
-      title={["Curious by nature,", "business-minded by practice"]}
+      label={t.sections.about.label}
+      title={t.sections.about.title}
     >
       <div className="about-copy" data-reveal>
-        <p className="about-lead">{about.lead}</p>
-        <p className="prose">{about.body}</p>
+        <p className="about-lead">{t.about.lead}</p>
+        <p className="prose">{t.about.body}</p>
       </div>
 
       <div className="about-lists">
-        <RuleList title="Focus areas" items={about.focusAreas} />
-        <RuleList title="Strengths" items={about.traits} numbered />
+        <RuleList title={t.ui.focusAreasTitle} items={t.about.focusAreas} />
+        <RuleList title={t.ui.traitsTitle} items={t.about.traits} numbered />
       </div>
 
       <dl className="fact-list" data-reveal style={{ "--i": 0 } as CSSProperties}>
-        {about.facts.map((fact) => (
+        {t.about.facts.map((fact) => (
           <div key={fact.label}>
             <dt>{fact.label}</dt>
             <dd>{fact.value}</dd>

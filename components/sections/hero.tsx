@@ -1,9 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { hero } from "@/lib/content";
+import { useLanguage } from "@/components/language-provider";
 import { site } from "@/lib/site";
 
 export function Hero() {
+  const { t } = useLanguage();
+
   return (
     <section id="home" className="hero" data-spy aria-labelledby="hero-title">
       <div className="container hero-stage">
@@ -13,11 +17,11 @@ export function Hero() {
 
         <div className="hero-columns">
           <div className="hero-copy rise" style={{ animationDelay: "60ms" }}>
-            <p className="hero-subhead">{hero.headline}</p>
-            <p className="hero-summary">{hero.summary}</p>
+            <p className="hero-subhead">{t.hero.headline}</p>
+            <p className="hero-summary">{t.hero.summary}</p>
             <div className="actions">
               <a className="btn btn-primary" href="#projects">
-                Explore my work
+                {t.ui.exploreWork}
                 <ArrowUpRight className="arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
               </a>
             </div>
@@ -42,11 +46,11 @@ export function Hero() {
                 <span />
                 <span />
               </span>
-              <span className="hero-card-loc">Semarang, Indonesia</span>
+              <span className="hero-card-loc">{t.hero.cardLocation}</span>
             </div>
-            <p className="hero-card-badge">5th Semester · UDINUS</p>
-            <p className="hero-card-title">Communication, Business &amp; Innovation</p>
-            <p className="hero-card-meta">Bachelor of Communication Science · GPA 3.47</p>
+            <p className="hero-card-badge">{t.hero.cardBadge}</p>
+            <p className="hero-card-title">{t.hero.cardTitle}</p>
+            <p className="hero-card-meta">{t.hero.cardMeta}</p>
           </aside>
         </div>
       </div>

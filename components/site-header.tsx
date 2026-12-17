@@ -1,9 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { useLanguage } from "@/components/language-provider";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { navItems } from "@/lib/content";
 
-const PILL_ITEMS = [{ id: "home", label: "Home" }, ...navItems] as const;
+const PILL_IDS = ["home", ...navItems.map((item) => item.id)] as const;
+type PillId = keyof ReturnType<typeof useLanguage>["t"]["nav"];
 
 type IndicatorState = {
   left: number;
@@ -13,6 +16,7 @@ type IndicatorState = {
 };
 
 export function SiteHeader() {
+  const { t } = useLanguage();
   const [activeId, setActiveId] = useState<string>("home");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [indicator, setIndicator] = useState<IndicatorState>({
@@ -40,7 +44,7 @@ export function SiteHeader() {
 
   useLayoutEffect(() => {
     measureIndicator(targetId);
-  }, [targetId, measureIndicator]);
+  }, [targetId, t, measureIndicator]);
 
   useEffect(() => {
     const handleResize = () => measureIndicator(targetId);
@@ -70,7 +74,7 @@ export function SiteHeader() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
 
-    const spyIds = new Set(PILL_ITEMS.map((item) => item.id));
+    const spyIds = new Set<string>(PILL_IDS);
     const elements = Array.from(document.querySelectorAll<HTMLElement>("#home, [data-spy]")).filter((el) =>
       spyIds.has(el.id),
     );
@@ -126,48 +130,51 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="site-header">
-      <nav
-        ref={navRef}
-        className="floating-pill"
-        aria-label="Primary"
-        onMouseLeave={() => setHoveredId(null)}
-      >
-        <ul className="floating-pill-list">
-          <span
-            className="nav-pill-indicator"
-            aria-hidden="true"
-            data-ready={indicator.ready ? "true" : "false"}
-            style={{
-              width: `${indicator.width}px`,
-              height: `${indicator.height}px`,
-              transform: `translate3d(${indicator.left}px, 0, 0)`,
-            }}
-          />
-          {PILL_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
-            const isHighlighted = targetId === item.id;
-            return (
-              <li key={item.id}>
-                <a
-                  ref={(node) => {
-                    linkRefs.current[item.id] = node;
-                  }}
-                  href={`#${item.id}`}
-                  aria-current={isActive ? "location" : undefined}
-                  data-highlighted={isHighlighted ? "true" : "false"}
-                  onMouseEnter={() => setHoveredId(item.id)}
-                  onFocus={() => setHoveredId(item.id)}
-                  onBlur={() => setHoveredId(null)}
-                  onClick={(event) => handleClick(event, item.id)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </header>
+    <>
+      <header className="site-header">
+        <nav
+          ref={navRef}
+          className="floating-pill"
+          aria-label="Primary"
+          onMouseLeave={() => setHoveredId(null)}
+        >
+          <ul className="floating-pill-list">
+            <span
+              className="nav-pill-indicator"
+              aria-hidden="true"
+              data-ready={indicator.ready ? "true" : "false"}
+              style={{
+                width: `${indicator.width}px`,
+                height: `${indicator.height}px`,
+                transform: `translate3d(${indicator.left}px, 0, 0)`,
+              }}
+            />
+            {PILL_IDS.map((id) => {
+              const isActive = activeId === id;
+              const isHighlighted = targetId === id;
+              return (
+                <li key={id}>
+                  <a
+                    ref={(node) => {
+                      linkRefs.current[id] = node;
+                    }}
+                    href={`#${id}`}
+                    aria-current={isActive ? "location" : undefined}
+                    data-highlighted={isHighlighted ? "true" : "false"}
+                    onMouseEnter={() => setHoveredId(id)}
+                    onFocus={() => setHoveredId(id)}
+                    onBlur={() => setHoveredId(null)}
+                    onClick={(event) => handleClick(event, id)}
+                  >
+                    {t.nav[id as PillId]}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </header>
+      <LanguageSwitcher />
+    </>
   );
 }

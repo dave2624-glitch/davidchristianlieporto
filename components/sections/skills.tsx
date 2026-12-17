@@ -1,17 +1,21 @@
+"use client";
+
 import type { CSSProperties } from "react";
+import { useLanguage } from "@/components/language-provider";
 import { Section } from "@/components/section";
-import { skillGroups, tools } from "@/lib/content";
 
 export function Skills() {
+  const { t } = useLanguage();
+
   return (
     <Section
       id="skills"
       folio="05"
-      label="Capabilities"
-      title={["Skills shaped by", "real experience"]}
+      label={t.sections.skills.label}
+      title={t.sections.skills.title}
     >
       <div className="skills-grid">
-        {skillGroups.map((group, index) => (
+        {t.skillGroups.map((group, index) => (
           <article key={group.title} className="skill skill-bento" data-reveal style={{ "--i": index % 2 } as CSSProperties}>
             <div className="skill-head">
               <h3 className="skill-title">{group.title}</h3>
@@ -30,9 +34,9 @@ export function Skills() {
         ))}
       </div>
       <div className="tools-bento" data-reveal>
-        <span className="tools-bento-label">Tools</span>
+        <span className="tools-bento-label">{t.ui.tools}</span>
         <ul className="tools-bento-list">
-          {tools.split(",").map((tool) => (
+          {t.tools.split(",").map((tool) => (
             <li key={tool.trim()}>{tool.trim()}</li>
           ))}
         </ul>

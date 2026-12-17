@@ -1,7 +1,11 @@
+"use client";
+
 import type { CSSProperties } from "react";
-import { metrics } from "@/lib/content";
+import { useLanguage } from "@/components/language-provider";
 
 export function Metrics() {
+  const { t } = useLanguage();
+
   return (
     <section id="results" className="metrics" data-spy aria-labelledby="results-title">
       <div className="container">
@@ -9,9 +13,9 @@ export function Metrics() {
           Selected results
         </h2>
         <ul className="metrics-list">
-          {metrics.map((metric, index) => (
+          {t.metrics.map((metric, index) => (
             <li
-              key={metric.label}
+              key={metric.source + metric.value}
               className="metric"
               data-reveal
               style={{ "--i": index } as CSSProperties}

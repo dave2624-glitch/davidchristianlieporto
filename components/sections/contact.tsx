@@ -1,31 +1,34 @@
+"use client";
+
 import { ArrowUpRight, Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { useLanguage } from "@/components/language-provider";
 import { Section } from "@/components/section";
-import { contact } from "@/lib/content";
 import { mailtoHref, site, whatsappHref } from "@/lib/site";
 
 type ContactLink = { label: string; href: string; icon: typeof Mail; external: boolean };
 
 export function Contact() {
+  const { t } = useLanguage();
+
   const links: ContactLink[] = [
     { label: site.email, href: mailtoHref, icon: Mail, external: false },
-    // Hidden until a real profile URL is set in lib/site.ts.
     ...(site.linkedin
-      ? [{ label: "LinkedIn profile", href: site.linkedin, icon: Linkedin, external: true }]
+      ? [{ label: t.ui.linkedInLabel, href: site.linkedin, icon: Linkedin, external: true }]
       : []),
     { label: site.instagram.handle, href: site.instagram.url, icon: Instagram, external: true },
-    { label: "WhatsApp", href: whatsappHref, icon: MessageCircle, external: true },
+    { label: t.ui.whatsappLabel, href: whatsappHref, icon: MessageCircle, external: true },
   ];
 
   return (
     <Section
       id="contact"
       folio="07"
-      label="Contact"
+      label={t.sections.contact.label}
       tone="accent"
-      title={["Let’s create", "something meaningful"]}
+      title={t.sections.contact.title}
     >
       <p className="contact-lead" data-reveal>
-        {contact.lead}
+        {t.contact.lead}
       </p>
       <ul className="contact-list" data-reveal>
         {links.map(({ label, href, icon: Icon, external }) => (
@@ -43,9 +46,9 @@ export function Contact() {
         ))}
       </ul>
       <div className="contact-cta" data-reveal>
-        <p>{contact.cta}</p>
+        <p>{t.contact.cta}</p>
         <a className="btn btn-inverse" href={mailtoHref}>
-          Get in touch
+          {t.ui.getInTouch}
           <ArrowUpRight className="arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </div>

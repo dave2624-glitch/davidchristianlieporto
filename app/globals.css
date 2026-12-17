@@ -350,6 +350,66 @@ ul {
   outline-offset: 2px;
 }
 
+/* Top-right Language Switcher Circle */
+
+.lang-circle-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 51;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(26 26 26 / 0.12);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px -8px rgb(26 26 26 / 0.16), 0 1px 2px rgb(26 26 26 / 0.06);
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.lang-circle-btn:hover {
+  border-color: rgb(26 26 26 / 0.28);
+  transform: translateY(-1px);
+}
+
+.lang-circle-btn:active {
+  transform: scale(0.95);
+}
+
+.lang-circle-btn:focus-visible {
+  outline: 2px solid var(--concrete-ink);
+  outline-offset: 2px;
+}
+
+.flag-badge {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(26 26 26 / 0.12);
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 140ms ease-out, transform 140ms ease-out;
+}
+
+.flag-badge[data-fading="true"] {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.flag-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* --------------------------------------------------------------------------
    Typography helpers
    -------------------------------------------------------------------------- */
@@ -1800,6 +1860,16 @@ ul {
     text-align: left;
   }
 
+  .site-header {
+    left: 12px;
+    transform: none;
+    max-width: calc(100vw - 74px);
+  }
+
+  .lang-circle-btn {
+    right: 12px;
+  }
+
   .floating-pill-list a {
     padding: 0 12px;
     font-size: 0.8125rem;
@@ -1911,6 +1981,8 @@ ul {
   .contact-list a,
   .nav-pill-indicator,
   .floating-pill-list a,
+  .lang-circle-btn,
+  .flag-badge,
   .skip-link {
     transition: none;
   }
