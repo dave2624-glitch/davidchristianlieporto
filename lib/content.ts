@@ -139,7 +139,7 @@ export const experiences: readonly Experience[] = [
   },
   {
     id: "banabite",
-    period: "July 2025 – September 2026",
+    period: "July 2025 – September 2025",
     role: "Owner & Business Manager",
     company: "Banabite",
     description:

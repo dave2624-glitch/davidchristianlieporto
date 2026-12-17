@@ -364,7 +364,7 @@ export const translations: Record<Language, TranslationBundle> = {
       },
       {
         id: "banabite",
-        period: "Juli 2025 – September 2026",
+        period: "Juli 2025 – September 2025",
         role: "Pemilik & Manajer Bisnis",
         company: "Banabite",
         description:
@@ -609,7 +609,7 @@ export const translations: Record<Language, TranslationBundle> = {
       },
       {
         id: "banabite",
-        period: "2025年7月 – 2026年9月",
+        period: "2025年7月 – 2025年9月",
         role: "创始人兼业务经理",
         company: "Banabite",
         description: "负责商业拓展与日常运营，将产品创意转化为实际商品，并独立统筹小型创业项目的各项运营需求。",
