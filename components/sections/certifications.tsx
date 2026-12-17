@@ -56,6 +56,17 @@ export function Certifications() {
                 <Download size={16} strokeWidth={1.75} aria-hidden="true" />
                 Download PDF
               </a>
+              {cert.verifyHref ? (
+                <a
+                  className="btn btn-secondary btn-sm"
+                  href={cert.verifyHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Verify Badge
+                  <ArrowUpRight className="arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              ) : null}
             </div>
           </article>
         ))}

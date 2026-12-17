@@ -338,9 +338,21 @@ export type Certification = {
   description: string;
   fileHref: string;
   fileName: string;
+  verifyHref?: string;
 };
 
 export const certifications: readonly Certification[] = [
+  {
+    id: "getting-started-with-data",
+    issuer: "IBM SkillsBuild",
+    title: "Getting Started with Data",
+    issued: "14 December 2026",
+    description:
+      "Completed the IBM SkillsBuild foundational data credential covering core data concepts, interpretation, and practical data literacy.",
+    fileHref: "/certificates/getting-started-with-data.pdf",
+    fileName: "David-Christian-Lie-Getting-Started-with-Data.pdf",
+    verifyHref: "https://www.credly.com/badges/c6ab6db2-5e07-45c1-a2ce-c801e59f6cf5",
+  },
   {
     id: "gemini-certified-student",
     issuer: "Google for Education",
