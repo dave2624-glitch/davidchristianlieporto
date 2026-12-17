@@ -15,7 +15,6 @@ export const navItems: readonly NavItem[] = [
 ];
 
 export const hero = {
-  status: "Open to internship & collaboration",
   intro: "Hello, I’m",
   // Non-breaking space keeps the ampersand attached to "business".
   headline: "Connecting communication, business\u00A0& innovation",

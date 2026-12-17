@@ -15,10 +15,6 @@ export function Hero() {
           <div className="hero-copy rise" style={{ animationDelay: "60ms" }}>
             <p className="hero-subhead">{hero.headline}</p>
             <p className="hero-summary">{hero.summary}</p>
-            <p className="eyebrow">
-              <span className="status-dot" aria-hidden="true" />
-              {hero.status}
-            </p>
             <div className="actions">
               <a className="btn btn-primary" href="#projects">
                 Explore my work

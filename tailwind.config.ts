@@ -13,10 +13,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        "ocean-navy": "var(--ocean-navy)",
-        "ocean-deep": "var(--ocean-deep)",
-        "ocean-sky": "var(--ocean-sky)",
-        "ocean-ice": "var(--ocean-ice)",
+        "concrete-bg": "var(--bg)",
+        "concrete-surface": "var(--bg-alt)",
+        "concrete-ink": "var(--ink)",
+        "concrete-accent": "var(--accent)",
         ink: "var(--ink)",
         "ink-muted": "var(--ink-2)",
         paper: "var(--bg)",

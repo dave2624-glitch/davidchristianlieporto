@@ -10,40 +10,40 @@
    ========================================================================== */
 
 :root {
-  /* Universal Brand Colors (Ocean Serenity Palette) */
-  --ocean-navy: #0F2854;
-  --ocean-deep: #1C4D8D;
-  --ocean-sky: #4988C4;
-  --ocean-ice: #BDE8F5;
+  /* Universal Brand Colors (Light Concrete Palette) */
+  --concrete-bg: #E8E8E8;
+  --concrete-surface: #FFFFFF;
+  --concrete-ink: #1A1A1A;
+  --concrete-accent: #4D4D4D;
 
   /* Surfaces */
-  --bg: var(--ocean-navy);
-  --bg-alt: var(--ocean-ice);
+  --bg: var(--concrete-bg);
+  --bg-alt: var(--concrete-surface);
 
   /* Ink (three distinct hierarchy roles) */
-  --ink: var(--ocean-ice);
-  --ink-2: rgb(189 232 245 / 0.84);
-  --ink-3: rgb(189 232 245 / 0.68);
-  --ink-accent: var(--ocean-ice);
+  --ink: var(--concrete-ink);
+  --ink-2: var(--concrete-accent);
+  --ink-3: rgb(77 77 77 / 0.85);
+  --ink-accent: var(--concrete-ink);
 
   /* Rules (quiet hairlines) */
-  --rule: rgb(189 232 245 / 0.14);
-  --rule-strong: rgb(189 232 245 / 0.3);
+  --rule: rgb(26 26 26 / 0.14);
+  --rule-strong: rgb(26 26 26 / 0.28);
 
   /* Accent */
-  --accent: var(--ocean-deep);
-  --accent-hover: var(--ocean-ice);
-  --on-accent: var(--ocean-ice);
-  --on-accent-muted: rgb(189 232 245 / 0.84);
-  --on-accent-rule: rgb(189 232 245 / 0.24);
+  --accent: var(--concrete-ink);
+  --accent-hover: var(--concrete-accent);
+  --on-accent: var(--concrete-bg);
+  --on-accent-muted: rgb(232 232 232 / 0.8);
+  --on-accent-rule: rgb(232 232 232 / 0.22);
 
-  --status: var(--ocean-sky);
+  --status: var(--concrete-accent);
 
   /* Hero Palette (Light Concrete) */
-  --hero-bg: #E8E8E8;
-  --hero-text: #1A1A1A;
-  --hero-accent: #4D4D4D;
-  --hero-surface: #FFFFFF;
+  --hero-bg: var(--concrete-bg);
+  --hero-text: var(--concrete-ink);
+  --hero-accent: var(--concrete-accent);
+  --hero-surface: var(--concrete-surface);
   --hero-border: rgb(26 26 26 / 0.14);
 
   /* Type */
@@ -145,8 +145,8 @@ main:focus {
   z-index: 100;
   padding: 12px 18px;
   border-radius: 8px;
-  background: var(--ocean-deep);
-  color: var(--ocean-ice);
+  background: var(--concrete-ink);
+  color: var(--concrete-bg);
   font-size: var(--fs-small);
   font-weight: 500;
   transform: translateY(-220%);
@@ -208,39 +208,39 @@ ul {
 }
 
 .btn-primary {
-  border-color: var(--ocean-sky);
-  background: var(--ocean-deep);
-  color: var(--ocean-ice);
+  border-color: var(--concrete-ink);
+  background: var(--concrete-ink);
+  color: var(--concrete-bg);
 }
 
 .btn-primary:hover {
-  border-color: var(--ocean-ice);
-  background: var(--ocean-ice);
-  color: var(--ocean-navy);
+  border-color: var(--concrete-accent);
+  background: var(--concrete-accent);
+  color: var(--concrete-surface);
 }
 
 .btn-secondary {
-  border-color: var(--ocean-sky);
+  border-color: var(--rule-strong);
   background: transparent;
   color: var(--ink);
 }
 
 .btn-secondary:hover {
-  border-color: var(--ocean-deep);
-  background: var(--ocean-deep);
-  color: var(--ocean-ice);
+  border-color: var(--concrete-ink);
+  background: var(--concrete-ink);
+  color: var(--concrete-bg);
 }
 
 .btn-inverse {
-  border-color: var(--ocean-ice);
-  background: var(--ocean-ice);
-  color: var(--ocean-navy);
+  border-color: var(--concrete-bg);
+  background: var(--concrete-bg);
+  color: var(--concrete-ink);
 }
 
 .btn-inverse:hover {
-  border-color: var(--ocean-navy);
-  background: var(--ocean-navy);
-  color: var(--ocean-ice);
+  border-color: var(--concrete-surface);
+  background: var(--concrete-surface);
+  color: var(--concrete-ink);
 }
 
 .btn-sm {
@@ -378,7 +378,7 @@ ul {
   flex: none;
   border: 0;
   border-radius: 50%;
-  background: var(--ocean-sky);
+  background: var(--concrete-accent);
 }
 
 .lead {
@@ -614,7 +614,7 @@ ul {
 
 .metrics {
   border-top: 1px solid var(--rule);
-  background: linear-gradient(180deg, var(--ocean-navy) 0%, var(--ocean-deep) 100%);
+  background: var(--concrete-bg);
 }
 
 .metrics-list {
@@ -683,7 +683,7 @@ ul {
 
 .metric-source:hover {
   color: var(--ink);
-  text-decoration-color: var(--ocean-sky);
+  text-decoration-color: var(--concrete-ink);
 }
 
 @media (pointer: coarse) {
@@ -698,31 +698,31 @@ ul {
 
 .section {
   padding-block: var(--section-y);
-  background: linear-gradient(155deg, var(--ocean-navy) 0%, var(--ocean-deep) 75%, var(--ocean-sky) 100%);
+  background: var(--concrete-bg);
   /* Jump so the section's top rule (not its padding) lands just below the sticky header. */
   scroll-margin-top: calc(-1 * var(--section-y));
 }
 
 .section[data-tone="alt"] {
-  --ink: var(--ocean-navy);
-  --ink-2: rgb(15 40 84 / 0.84);
-  --ink-3: var(--ocean-deep);
-  --ink-accent: var(--ocean-deep);
-  --rule: rgb(15 40 84 / 0.16);
-  --rule-strong: rgb(15 40 84 / 0.3);
-  background: linear-gradient(155deg, var(--ocean-ice) 0%, var(--ocean-ice) 75%, var(--ocean-sky) 100%);
-  color: var(--ocean-navy);
+  --ink: var(--concrete-ink);
+  --ink-2: var(--concrete-accent);
+  --ink-3: rgb(77 77 77 / 0.85);
+  --ink-accent: var(--concrete-ink);
+  --rule: rgb(26 26 26 / 0.14);
+  --rule-strong: rgb(26 26 26 / 0.28);
+  background: var(--concrete-surface);
+  color: var(--concrete-ink);
 }
 
 .section[data-tone="alt"] .btn-primary:hover {
-  border-color: var(--ocean-navy);
-  background: var(--ocean-navy);
-  color: var(--ocean-ice);
+  border-color: var(--concrete-accent);
+  background: var(--concrete-accent);
+  color: var(--concrete-surface);
 }
 
 .section[data-tone="alt"] .btn-secondary {
-  border-color: var(--ocean-deep);
-  color: var(--ocean-navy);
+  border-color: var(--rule-strong);
+  color: var(--concrete-ink);
 }
 
 .section-grid {
@@ -947,19 +947,13 @@ ul {
 
 .tags li {
   padding: 4px 12px;
-  border: 1px solid rgb(189 232 245 / 0.16);
+  border: 1px solid rgb(26 26 26 / 0.14);
   border-radius: 6px;
-  background: rgb(189 232 245 / 0.08);
+  background: rgb(26 26 26 / 0.06);
   color: var(--ink-2);
   font-size: var(--fs-caption);
   font-weight: 500;
   line-height: 1.4;
-}
-
-.section[data-tone="alt"] .tags li {
-  border-color: rgb(15 40 84 / 0.16);
-  background: rgb(15 40 84 / 0.06);
-  color: var(--ink);
 }
 
 /* --------------------------------------------------------------------------
@@ -988,13 +982,14 @@ ul {
 
 .projects-nav .btn-secondary {
   border-color: var(--rule-strong);
+  background: var(--concrete-surface);
   color: var(--ink);
 }
 
 .projects-nav .btn-secondary:hover {
-  border-color: var(--ocean-ice);
-  background: var(--ocean-ice);
-  color: var(--ocean-navy);
+  border-color: var(--concrete-ink);
+  background: var(--concrete-ink);
+  color: var(--concrete-bg);
 }
 
 .project-list {
@@ -1006,7 +1001,7 @@ ul {
   scroll-snap-type: x mandatory;
   padding-bottom: 16px;
   scrollbar-width: thin;
-  scrollbar-color: rgb(189 232 245 / 0.35) transparent;
+  scrollbar-color: rgb(26 26 26 / 0.28) transparent;
 }
 
 .project-list::-webkit-scrollbar {
@@ -1019,7 +1014,7 @@ ul {
 
 .project-list::-webkit-scrollbar-thumb {
   border-radius: 6px;
-  background: rgb(189 232 245 / 0.3);
+  background: rgb(26 26 26 / 0.28);
 }
 
 .project {
@@ -1027,9 +1022,9 @@ ul {
   display: flex;
   flex-direction: column;
   padding: 24px;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: rgb(15 40 84 / 0.56);
+  background: var(--concrete-surface);
   scroll-snap-align: start;
   scroll-margin-inline: 16px;
 }
@@ -1102,9 +1097,9 @@ ul {
 
 .project-photo {
   overflow: hidden;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--rule);
   border-radius: 8px;
-  background: var(--ocean-navy);
+  background: var(--concrete-bg);
 }
 
 .project-image {
@@ -1238,17 +1233,17 @@ ul {
   gap: 12px;
   min-height: 48px;
   padding: 12px 16px;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--rule);
   border-radius: 8px;
-  background: var(--ocean-navy);
-  color: var(--ocean-ice);
+  background: var(--concrete-bg);
+  color: var(--concrete-ink);
   transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
 }
 
 .coverage-list a:hover {
-  border-color: var(--ocean-ice);
-  background: var(--ocean-ice);
-  color: var(--ocean-navy);
+  border-color: var(--concrete-ink);
+  background: var(--concrete-ink);
+  color: var(--concrete-bg);
 }
 
 .coverage-meta {
@@ -1265,13 +1260,13 @@ ul {
 }
 
 .coverage-format {
-  color: var(--ocean-sky);
+  color: var(--concrete-accent);
   font-size: var(--fs-caption);
   line-height: 1.2;
 }
 
 .coverage-list a:hover .coverage-format {
-  color: var(--ocean-deep);
+  color: rgb(232 232 232 / 0.8);
 }
 
 .coverage-arrow {
@@ -1378,17 +1373,17 @@ ul {
 
 .cert-card {
   padding: 24px;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--ocean-ice);
-  color: var(--ocean-navy);
+  background: var(--concrete-bg);
+  color: var(--concrete-ink);
 }
 
 .cert-issuer {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--ocean-deep);
+  color: var(--concrete-accent);
   font-size: var(--fs-small);
   font-weight: 600;
 }
@@ -1403,7 +1398,7 @@ ul {
 
 .cert-local {
   margin-top: 4px;
-  color: var(--ocean-deep);
+  color: var(--concrete-accent);
   font-size: var(--fs-small);
 }
 
@@ -1425,14 +1420,14 @@ ul {
 }
 
 .cert-dates dt {
-  color: var(--ocean-deep);
+  color: var(--concrete-accent);
   font-size: var(--fs-caption);
   font-weight: 600;
 }
 
 .cert-dates dd {
   margin-top: 4px;
-  color: var(--ocean-navy);
+  color: var(--concrete-ink);
   font-size: var(--fs-small);
   font-weight: 600;
 }
@@ -1449,14 +1444,14 @@ ul {
    -------------------------------------------------------------------------- */
 
 .section[data-tone="accent"] {
-  --ink: var(--ocean-ice);
-  --ink-2: rgb(189 232 245 / 0.84);
-  --ink-3: rgb(189 232 245 / 0.72);
-  --ink-accent: var(--ocean-ice);
-  --rule: rgb(189 232 245 / 0.24);
-  --rule-strong: rgb(189 232 245 / 0.45);
-  background: linear-gradient(135deg, var(--ocean-navy) 0%, var(--ocean-deep) 68%, var(--ocean-sky) 100%);
-  color: var(--ocean-ice);
+  --ink: var(--concrete-bg);
+  --ink-2: rgb(232 232 232 / 0.8);
+  --ink-3: rgb(232 232 232 / 0.68);
+  --ink-accent: var(--concrete-bg);
+  --rule: rgb(232 232 232 / 0.22);
+  --rule-strong: rgb(232 232 232 / 0.4);
+  background: var(--concrete-ink);
+  color: var(--concrete-bg);
 }
 
 .section[data-tone="accent"] .section-grid {
@@ -1479,7 +1474,7 @@ ul {
 }
 
 .section[data-tone="accent"] :focus-visible {
-  outline-color: var(--ocean-ice);
+  outline-color: var(--concrete-bg);
 }
 
 .contact-lead {
@@ -1510,8 +1505,8 @@ ul {
 }
 
 .contact-list a:hover {
-  background: var(--ocean-navy);
-  color: var(--ocean-ice);
+  background: var(--concrete-accent);
+  color: var(--concrete-surface);
   padding-inline: 12px;
 }
 
@@ -1552,7 +1547,7 @@ ul {
 .site-footer {
   padding-block: 32px 40px;
   border-top: 1px solid var(--rule);
-  background: linear-gradient(90deg, var(--ocean-navy) 0%, var(--ocean-deep) 100%);
+  background: var(--concrete-bg);
 }
 
 .footer-inner {
@@ -1810,7 +1805,7 @@ ul {
   }
 
   .section[data-tone="accent"] {
-    background: var(--ocean-ice);
-    color: var(--ocean-navy);
+    background: var(--concrete-surface);
+    color: var(--concrete-ink);
   }
 }

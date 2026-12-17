@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { navItems } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -83,10 +83,6 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <a className="btn btn-secondary btn-sm" href={site.cv.href} download={site.cv.filename}>
-            <Download size={16} strokeWidth={1.75} aria-hidden="true" />
-            Download CV
-          </a>
         </nav>
       </div>
     </header>
