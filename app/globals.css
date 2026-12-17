@@ -1739,28 +1739,14 @@ ul {
     position: static;
   }
 
-  .hero {
-    padding-bottom: 40px;
-  }
-
   .hero-columns {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: -12px;
-  }
-
-  .hero-cutout {
-    order: -1;
-    max-width: 340px;
-  }
-
-  .hero-copy {
-    padding-bottom: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 16px;
   }
 
   .hero-card {
-    justify-self: start;
-    max-width: 340px;
-    margin-bottom: 0;
+    max-width: 250px;
+    padding: 16px;
   }
 
   .figures[data-count="4"] {
@@ -1779,6 +1765,45 @@ ul {
 }
 
 @media (max-width: 860px) {
+  .hero {
+    padding-bottom: 40px;
+  }
+
+  .hero-columns {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 20px;
+    margin-top: -12px;
+  }
+
+  .hero-cutout {
+    order: -1;
+    max-width: 280px;
+  }
+
+  .hero-copy {
+    width: 100%;
+    padding-bottom: 0;
+    text-align: center;
+  }
+
+  .hero-subhead,
+  .hero-summary {
+    margin-inline: auto;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+
+  .hero-card {
+    justify-self: center;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 0;
+    text-align: left;
+  }
+
   .menu-toggle {
     display: grid;
   }
