@@ -20,6 +20,7 @@ export function SiteHeader() {
   const [activeId, setActiveId] = useState<string>("home");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
+  const [shimmerKey, setShimmerKey] = useState(0);
   const [indicator, setIndicator] = useState<IndicatorState>({
     left: 0,
     width: 0,
@@ -132,6 +133,7 @@ export function SiteHeader() {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault();
     setActiveId(id);
+    setShimmerKey((k) => k + 1);
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const behavior: ScrollBehavior = reduceMotion ? "auto" : "smooth";
@@ -168,7 +170,9 @@ export function SiteHeader() {
                 height: `${indicator.height}px`,
                 transform: `translate3d(${indicator.left}px, 0, 0)`,
               }}
-            />
+            >
+              {shimmerKey > 0 ? <span key={shimmerKey} className="nav-pill-shimmer" /> : null}
+            </span>
             {PILL_IDS.map((id) => {
               const isActive = activeId === id;
               const isHighlighted = targetId === id;
