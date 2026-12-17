@@ -28,7 +28,7 @@ export function About() {
       id="about"
       folio="01"
       label="About"
-      title={["Curious by nature.", "Business-minded by practice."]}
+      title={["Curious by nature,", "business-minded by practice"]}
     >
       <div className="about-copy" data-reveal>
         <p className="about-lead">{about.lead}</p>

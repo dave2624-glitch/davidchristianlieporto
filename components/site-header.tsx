@@ -67,7 +67,7 @@ export function SiteHeader() {
           aria-controls="site-nav"
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          {open ? <X size={20} strokeWidth={1.75} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.75} aria-hidden="true" />}
         </button>
         <nav id="site-nav" className="site-nav" aria-label="Main" data-open={open ? "true" : "false"}>
           <ul>
@@ -84,7 +84,7 @@ export function SiteHeader() {
             ))}
           </ul>
           <a className="btn btn-secondary btn-sm" href={site.cv.href} download={site.cv.filename}>
-            <Download size={16} aria-hidden="true" />
+            <Download size={16} strokeWidth={1.75} aria-hidden="true" />
             Download CV
           </a>
         </nav>

@@ -75,7 +75,7 @@ function ProjectCard({ project }: { project: Project }) {
                       <span className="coverage-outlet">{item.outlet}</span>
                       <span className="coverage-format">{item.format}</span>
                     </span>
-                    <ArrowUpRight className="coverage-arrow" size={16} aria-hidden="true" />
+                    <ArrowUpRight className="coverage-arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
                   </a>
                 </li>
               ))}
@@ -95,7 +95,7 @@ export function Projects() {
       id="projects"
       folio="03"
       label="Selected projects"
-      title={["Ideas made", "tangible."]}
+      title={["Ideas made", "tangible"]}
       note="Selected experiences that reflect how I approach communication, leadership, and execution."
     >
       <div className="project-list">

@@ -22,7 +22,7 @@ export function Contact() {
       folio="07"
       label="Contact"
       tone="accent"
-      title={["Let’s create", "something meaningful."]}
+      title={["Let’s create", "something meaningful"]}
     >
       <p className="contact-lead" data-reveal>
         {contact.lead}
@@ -34,10 +34,10 @@ export function Contact() {
               href={href}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
-              <Icon size={20} aria-hidden="true" />
+              <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
               <span className="contact-label">{label}</span>
               {external ? <span className="visually-hidden">(opens in a new tab)</span> : null}
-              <ArrowUpRight className="contact-arrow" size={18} aria-hidden="true" />
+              <ArrowUpRight className="contact-arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </li>
         ))}
@@ -46,7 +46,7 @@ export function Contact() {
         <p>{contact.cta}</p>
         <a className="btn btn-inverse" href={mailtoHref}>
           Get in touch
-          <ArrowUpRight className="arrow" size={18} aria-hidden="true" />
+          <ArrowUpRight className="arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </div>
     </Section>

@@ -9,7 +9,7 @@ export function Highlights() {
       folio="06"
       label="Highlights"
       tone="alt"
-      title={["Experience that", "moves things forward."]}
+      title={["Experience that", "moves things forward"]}
     >
       <div className="statement-block" data-reveal>
         <p className="statement-label">{highlights.label}</p>

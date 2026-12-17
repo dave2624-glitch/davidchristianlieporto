@@ -9,7 +9,7 @@ export function Experience() {
       folio="02"
       label="Experience"
       tone="alt"
-      title={["Learning through", "doing the work."]}
+      title={["Learning through", "doing the work"]}
       note="A mix of customer-facing work, entrepreneurship, and hands-on business operations."
     >
       <div className="exp-list">
@@ -31,9 +31,9 @@ export function Experience() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <Film size={16} aria-hidden="true" />
+                      <Film size={16} strokeWidth={1.75} aria-hidden="true" />
                       {item.label}
-                      <ArrowUpRight className="arrow" size={16} aria-hidden="true" />
+                      <ArrowUpRight className="arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
                     </a>
                   ))}
                 </div>

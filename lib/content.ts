@@ -18,7 +18,7 @@ export const hero = {
   status: "Open to internship & collaboration",
   intro: "Hello, I’m",
   // Non-breaking space keeps the ampersand attached to "business".
-  headline: "Connecting communication, business\u00A0& innovation.",
+  headline: "Connecting communication, business\u00A0& innovation",
   summary:
     "A Communication Science student interested in strategic communication, business development, event management, and the practical application of AI.",
   facts: [
@@ -313,7 +313,7 @@ export const tools = "Canva, Microsoft Word, Excel and PowerPoint, Google Worksp
 
 export const highlights = {
   label: "Leadership & initiative",
-  statement: "Taking ideas from a plan to a room full of people.",
+  statement: "Taking ideas from a plan to a room full of people",
   text: "Project leadership, workshop facilitation, entrepreneurship, and event execution.",
   items: [
     { title: "AI Creative Lab", text: "Project leadership and workshop speaker experience." },

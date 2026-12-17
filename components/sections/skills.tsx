@@ -8,7 +8,7 @@ export function Skills() {
       id="skills"
       folio="05"
       label="Capabilities"
-      title={["Skills shaped by", "real experience."]}
+      title={["Skills shaped by", "real experience"]}
     >
       <div className="skills-grid">
         {skillGroups.map((group, index) => (

@@ -9,7 +9,7 @@ export function Certifications() {
       folio="04"
       label="Certifications"
       tone="alt"
-      title={["Verified training", "& credentials."]}
+      title={["Verified training", "& credentials"]}
       note="Formal certifications reflecting applied AI literacy and continuous learning."
     >
       <div className="cert-list">
@@ -17,7 +17,7 @@ export function Certifications() {
           <article key={cert.id} className="cert-card" data-reveal>
             <div className="cert-head">
               <p className="cert-issuer">
-                <Award size={16} aria-hidden="true" />
+                <Award size={16} strokeWidth={1.75} aria-hidden="true" />
                 <span>
                   {cert.issuer}
                   {cert.level ? ` · ${cert.level}` : ""}
@@ -50,10 +50,10 @@ export function Certifications() {
                 rel="noopener noreferrer"
               >
                 View Certificate (PDF)
-                <ArrowUpRight className="arrow" size={16} aria-hidden="true" />
+                <ArrowUpRight className="arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
               </a>
               <a className="btn btn-secondary btn-sm" href={cert.fileHref} download={cert.fileName}>
-                <Download size={16} aria-hidden="true" />
+                <Download size={16} strokeWidth={1.75} aria-hidden="true" />
                 Download PDF
               </a>
             </div>

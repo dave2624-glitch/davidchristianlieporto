@@ -13,7 +13,7 @@ export function Hero() {
             {hero.status}
           </p>
           <p className="hero-intro rise" style={{ animationDelay: "60ms" }}>
-            {hero.intro} <strong translate="no">{site.name}.</strong>
+            {hero.intro} <strong translate="no">{site.name}</strong>
           </p>
           <h1 id="hero-title" className="hero-title rise" style={{ animationDelay: "100ms" }}>
             {hero.headline}
@@ -24,11 +24,11 @@ export function Hero() {
           <div className="actions rise" style={{ animationDelay: "220ms" }}>
             <a className="btn btn-primary" href="#projects">
               Explore my work
-              <ArrowUpRight className="arrow" size={18} aria-hidden="true" />
+              <ArrowUpRight className="arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
             </a>
             <a className="btn btn-secondary" href={site.cv.href} download={site.cv.filename}>
               Download CV
-              <Download size={18} aria-hidden="true" />
+              <Download size={16} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </div>
         </div>
