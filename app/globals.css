@@ -849,13 +849,18 @@ ul {
 
 /* Scroll reveal (enabled by <ScrollEffects />; visible by default) */
 [data-reveal] {
-  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 50ms);
+  transition:
+    opacity 560ms var(--ease-out),
+    transform 560ms var(--ease-out),
+    filter 560ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 75ms);
+  will-change: opacity, transform, filter;
 }
 
 [data-reveal-ready] [data-reveal]:not([data-revealed]) {
   opacity: 0;
-  transform: translate3d(0, 10px, 0);
+  transform: translate3d(0, 22px, 0);
+  filter: blur(5px);
 }
 
 /* --------------------------------------------------------------------------
@@ -2015,6 +2020,7 @@ ul {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
   }
 
   .section[data-tone="accent"] {
