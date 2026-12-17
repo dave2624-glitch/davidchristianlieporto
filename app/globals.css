@@ -436,7 +436,7 @@ ul {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 24px;
   align-items: end;
-  margin-top: clamp(-56px, -4vw, -24px);
+  margin-top: 16px;
 }
 
 .hero-copy {
@@ -504,6 +504,7 @@ ul {
   align-self: end;
   width: 100%;
   max-width: 440px;
+  margin-top: clamp(-48px, -3.5vw, -20px);
 }
 
 .hero-cutout img {
@@ -1779,6 +1780,7 @@ ul {
   .hero-cutout {
     order: -1;
     max-width: 280px;
+    margin-top: 0;
   }
 
   .hero-copy {
