@@ -225,7 +225,7 @@ export const projects: readonly Project[] = [
       "Contacted 15 prospective companies, presented collaboration proposals, and secured one cash sponsorship from PT Catur Manunggal Konstruksi, documented in the post-event report.",
     ],
     contribution:
-      "Delivered at SMAN 2 Semarang, with attendance exceeding the initial participant target.",
+      "Led a 16-member team and served as workshop speaker. Coordinated MoU and project documentation, managed sponsor communication, and allocated internal tasks during a two-week preparation period.",
     coverage: [
       {
         outlet: "Suara Merdeka",
