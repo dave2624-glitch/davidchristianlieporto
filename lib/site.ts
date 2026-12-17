@@ -28,6 +28,12 @@ export const site = {
     height: 1448,
     alt: "David Christian Lie in a black suit and tie, photographed against a light grey wall",
   },
+  cutout: {
+    src: "/images/profile-cutout.png",
+    width: 768,
+    height: 1024,
+    alt: "David Christian Lie in a black suit and tie",
+  },
 } as const;
 
 export const mailtoHref = `mailto:${site.email}`;
