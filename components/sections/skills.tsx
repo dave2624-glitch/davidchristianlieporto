@@ -12,11 +12,13 @@ export function Skills() {
     >
       <div className="skills-grid">
         {skillGroups.map((group, index) => (
-          <article key={group.title} className="skill" data-reveal style={{ "--i": index % 2 } as CSSProperties}>
-            <p className="skill-num" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </p>
-            <h3 className="skill-title">{group.title}</h3>
+          <article key={group.title} className="skill skill-bento" data-reveal style={{ "--i": index % 2 } as CSSProperties}>
+            <div className="skill-head">
+              <h3 className="skill-title">{group.title}</h3>
+              <p className="skill-num" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+            </div>
             <ul className="rule-list">
               {group.items.map((item) => (
                 <li key={item}>
@@ -27,12 +29,14 @@ export function Skills() {
           </article>
         ))}
       </div>
-      <dl className="fact-list" data-reveal>
-        <div>
-          <dt>Tools</dt>
-          <dd>{tools}</dd>
-        </div>
-      </dl>
+      <div className="tools-bento" data-reveal>
+        <span className="tools-bento-label">Tools</span>
+        <ul className="tools-bento-list">
+          {tools.split(",").map((tool) => (
+            <li key={tool.trim()}>{tool.trim()}</li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }
