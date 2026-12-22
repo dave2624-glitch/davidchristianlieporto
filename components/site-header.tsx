@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { Download } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { navItems } from "@/lib/content";
+import { site } from "@/lib/site";
 
 const PILL_IDS = ["home", ...navItems.map((item) => item.id)] as const;
 type PillId = keyof ReturnType<typeof useLanguage>["t"]["nav"];
@@ -199,6 +201,15 @@ export function SiteHeader() {
         </nav>
       </header>
       <LanguageSwitcher hidden={hidden} />
+      <a
+        className="floating-cv-btn"
+        href={site.cv.href}
+        download={site.cv.filename}
+        data-hidden={hidden ? "true" : "false"}
+      >
+        <Download size={14} strokeWidth={2} aria-hidden="true" />
+        <span>{t.ui.downloadCv}</span>
+      </a>
     </>
   );
 }

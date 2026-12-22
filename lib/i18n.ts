@@ -39,6 +39,7 @@ export type TranslationBundle = {
     footerTagline: string;
     skipToMain: string;
     switchLanguageAria: string;
+    downloadCv: string;
   };
   sections: {
     about: { label: string; title: readonly [string, string] };
@@ -151,6 +152,7 @@ export const translations: Record<Language, TranslationBundle> = {
       footerTagline: site.tagline,
       skipToMain: "Skip to main content",
       switchLanguageAria: "Current language: English. Click to switch to Indonesian.",
+      downloadCv: "Download CV",
     },
     sections: {
       about: { label: "About", title: ["Curious by nature,", "business-minded by practice"] },
@@ -253,6 +255,7 @@ export const translations: Record<Language, TranslationBundle> = {
       footerTagline: "Mahasiswa Ilmu Komunikasi · Komunikasi Strategis, Bisnis & Aplikasi AI",
       skipToMain: "Langsung ke konten utama",
       switchLanguageAria: "Bahasa saat ini: Indonesia. Klik untuk ganti ke Mandarin.",
+      downloadCv: "Unduh CV",
     },
     sections: {
       about: { label: "Tentang", title: ["Kritis dalam berpikir,", "berorientasi bisnis dalam praktik"] },
@@ -515,6 +518,7 @@ export const translations: Record<Language, TranslationBundle> = {
       footerTagline: "传播学本科生 · 战略传播、商业发展与 AI 应用",
       skipToMain: "跳至主要内容",
       switchLanguageAria: "当前语言：中文。点击切换为英文。",
+      downloadCv: "下载简历",
     },
     sections: {
       about: { label: "关于我", title: ["保持好奇与探索，", "以商业思维付诸实践"] },
