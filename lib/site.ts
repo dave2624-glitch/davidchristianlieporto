@@ -11,7 +11,7 @@ export const site = {
   location: "Semarang, Indonesia",
   university: "Universitas Dian Nuswantoro",
   field: "Communication Science",
-  email: "davidchristianliee@gmail.com",
+  email: "davidchristianlie@gmail.com",
   /** International format without “+” or leading zero (wa.me requirement). */
   whatsapp: "6289676353566",
   instagram: { handle: "@viddchrist", url: "https://www.instagram.com/viddchrist/" },
