@@ -21,7 +21,9 @@ export const site = {
    * LinkedIn link is hidden everywhere instead of pointing to a placeholder.
    */
   linkedin: "https://www.linkedin.com/in/davidchristianlie/" as string,
-  cv: { href: "/David-Christian-Lie-CV.pdf", filename: "David-Christian-Lie-CV.pdf" },
+  cv: { href: "/David-Christian-Lie-CV-EN.pdf", filename: "David-Christian-Lie-CV-EN.pdf" },
+  cvEn: { href: "/David-Christian-Lie-CV-EN.pdf", filename: "David-Christian-Lie-CV-EN.pdf" },
+  cvId: { href: "/David-Christian-Lie-CV-ID.pdf", filename: "David-Christian-Lie-CV-ID.pdf" },
   photo: {
     src: "/images/profile.jpeg",
     width: 1086,

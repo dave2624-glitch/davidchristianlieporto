@@ -450,11 +450,76 @@ ul {
 
 /* Bottom-right Floating Download CV Button */
 
-.floating-cv-btn {
+.floating-cv-wrap {
   position: fixed;
   right: 20px;
   bottom: 20px;
   z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  transition: transform 240ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+
+.floating-cv-wrap[data-hidden="true"] {
+  transform: translateY(calc(100% + 28px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.floating-cv-menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 152px;
+  padding: 5px;
+  border: 1px solid rgb(26 26 26 / 0.12);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 28px -10px rgb(26 26 26 / 0.22);
+  animation: rise 180ms var(--ease-out) both;
+}
+
+.floating-cv-menu a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  color: var(--concrete-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 140ms var(--ease-out);
+}
+
+.floating-cv-menu a:hover {
+  background: rgb(26 26 26 / 0.08);
+}
+
+.floating-cv-menu a svg {
+  margin-left: auto;
+  color: var(--concrete-accent);
+}
+
+.floating-cv-code {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--concrete-ink);
+  color: var(--concrete-surface);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.floating-cv-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -467,15 +532,9 @@ ul {
   font-size: 0.8125rem;
   font-weight: 500;
   white-space: nowrap;
-  text-decoration: none;
+  cursor: pointer;
   box-shadow: 0 10px 24px -10px rgb(26 26 26 / 0.36);
-  transition: background-color 180ms var(--ease-out), transform 240ms var(--ease-out), opacity 200ms var(--ease-out);
-}
-
-.floating-cv-btn[data-hidden="true"] {
-  transform: translateY(calc(100% + 28px));
-  opacity: 0;
-  pointer-events: none;
+  transition: background-color 180ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
 .floating-cv-btn:hover {
@@ -1961,7 +2020,7 @@ ul {
     right: 12px;
   }
 
-  .floating-cv-btn {
+  .floating-cv-wrap {
     right: 12px;
     bottom: 16px;
   }
@@ -2081,6 +2140,7 @@ ul {
   .floating-pill-list a,
   .lang-circle-btn,
   .flag-badge,
+  .floating-cv-wrap,
   .floating-cv-btn,
   .skip-link {
     transition: none;
@@ -2090,7 +2150,7 @@ ul {
 @media print {
   .site-header,
   .lang-circle-btn,
-  .floating-cv-btn,
+  .floating-cv-wrap,
   .skip-link {
     display: none;
   }

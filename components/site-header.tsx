@@ -22,6 +22,7 @@ export function SiteHeader() {
   const [activeId, setActiveId] = useState<string>("home");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
   const [shimmerKey, setShimmerKey] = useState(0);
   const [indicator, setIndicator] = useState<IndicatorState>({
     left: 0,
@@ -31,6 +32,7 @@ export function SiteHeader() {
   });
 
   const navRef = useRef<HTMLElement>(null);
+  const cvWrapRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const lastScrollYRef = useRef(0);
 
@@ -118,6 +120,7 @@ export function SiteHeader() {
       const delta = currentY - lastScrollYRef.current;
       if (delta > 8) {
         setHidden(true);
+        setCvOpen(false);
         lastScrollYRef.current = currentY;
       } else if (delta < -6) {
         setHidden(false);
@@ -131,6 +134,24 @@ export function SiteHeader() {
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
+
+  useEffect(() => {
+    if (!cvOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (cvWrapRef.current && !cvWrapRef.current.contains(event.target as Node)) {
+        setCvOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setCvOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [cvOpen]);
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault();
@@ -201,15 +222,42 @@ export function SiteHeader() {
         </nav>
       </header>
       <LanguageSwitcher hidden={hidden} />
-      <a
-        className="floating-cv-btn"
-        href={site.cv.href}
-        download={site.cv.filename}
-        data-hidden={hidden ? "true" : "false"}
-      >
-        <Download size={14} strokeWidth={2} aria-hidden="true" />
-        <span>{t.ui.downloadCv}</span>
-      </a>
+      <div ref={cvWrapRef} className="floating-cv-wrap" data-hidden={hidden ? "true" : "false"}>
+        {cvOpen ? (
+          <div className="floating-cv-menu" role="menu" aria-label="Choose CV language">
+            <a
+              role="menuitem"
+              href={site.cvEn.href}
+              download={site.cvEn.filename}
+              onClick={() => setCvOpen(false)}
+            >
+              <span className="floating-cv-code">EN</span>
+              <span>English</span>
+              <Download size={13} strokeWidth={2} aria-hidden="true" />
+            </a>
+            <a
+              role="menuitem"
+              href={site.cvId.href}
+              download={site.cvId.filename}
+              onClick={() => setCvOpen(false)}
+            >
+              <span className="floating-cv-code">ID</span>
+              <span>Indonesia</span>
+              <Download size={13} strokeWidth={2} aria-hidden="true" />
+            </a>
+          </div>
+        ) : null}
+        <button
+          type="button"
+          className="floating-cv-btn"
+          aria-expanded={cvOpen}
+          aria-haspopup="menu"
+          onClick={() => setCvOpen((open) => !open)}
+        >
+          <Download size={14} strokeWidth={2} aria-hidden="true" />
+          <span>{t.ui.downloadCv}</span>
+        </button>
+      </div>
     </>
   );
 }
