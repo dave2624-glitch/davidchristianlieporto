@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect } from "react";
+import { useLanguage } from "@/components/language-provider";
 
 /**
  * Progressive-enhancement scroll reveal with repeatable Soft Stagger + Blur Reveal.
  * Elements animate in whenever they enter the viewport and reset cleanly once they
  * scroll completely out of view, so scrolling down (or back up) replays the reveal.
+ * Re-subscribes when the active language changes so newly rendered nodes are never stuck hidden.
  */
 export function ScrollEffects() {
+  const { lang } = useLanguage();
+
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion || !("IntersectionObserver" in window)) return;
@@ -56,7 +60,7 @@ export function ScrollEffects() {
       observer.disconnect();
       root.removeAttribute("data-reveal-ready");
     };
-  }, []);
+  }, [lang]);
 
   return null;
 }

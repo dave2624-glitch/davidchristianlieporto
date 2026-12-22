@@ -15,7 +15,7 @@ export function Metrics() {
         <ul className="metrics-list">
           {t.metrics.map((metric, index) => (
             <li
-              key={metric.source + metric.value}
+              key={index}
               className="metric"
               data-reveal
               style={{ "--i": index } as CSSProperties}
