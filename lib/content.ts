@@ -339,9 +339,23 @@ export type Certification = {
   fileHref: string;
   fileName: string;
   verifyHref?: string;
+  transcriptHref?: string;
 };
 
 export const certifications: readonly Certification[] = [
+  {
+    id: "ai-agent-for-data-analysis",
+    issuer: "IBM SkillsBuild × Hacktiv8 Indonesia",
+    title: "AI Agent for Data Analysis",
+    localTitle: "IBM SkillsBuild University Education",
+    level: "Final Score: 90.40",
+    issued: "22 December 2026",
+    description:
+      "Completed the collaborative IBM SkillsBuild University Education and Hacktiv8 program covering data classification, AI agent development, workflow orchestration, and an end-to-end capstone prototype.",
+    fileHref: "/certificates/ai-agent-for-data-analysis.pdf",
+    fileName: "David-Christian-Lie-AI-Agent-for-Data-Analysis.pdf",
+    transcriptHref: "/certificates/ai-agent-for-data-analysis-transcript.pdf",
+  },
   {
     id: "getting-started-with-data",
     issuer: "IBM SkillsBuild",

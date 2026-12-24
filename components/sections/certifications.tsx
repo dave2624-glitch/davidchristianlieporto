@@ -74,6 +74,17 @@ export function Certifications() {
                     <ArrowUpRight className="arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
                   </a>
                 ) : null}
+                {cert.transcriptHref ? (
+                  <a
+                    className="btn btn-secondary btn-sm"
+                    href={cert.transcriptHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t.ui.viewTranscript}
+                    <ArrowUpRight className="arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                ) : null}
               </div>
             </article>
           );

@@ -21,6 +21,7 @@ export type TranslationBundle = {
   ui: {
     exploreWork: string;
     viewCertificate: string;
+    viewTranscript: string;
     downloadPdf: string;
     verifyBadge: string;
     issued: string;
@@ -134,6 +135,7 @@ export const translations: Record<Language, TranslationBundle> = {
     ui: {
       exploreWork: "Explore my work",
       viewCertificate: "View Certificate (PDF)",
+      viewTranscript: "View Transcript (PDF)",
       downloadPdf: "Download PDF",
       verifyBadge: "Verify Badge",
       issued: "Issued",
@@ -237,6 +239,7 @@ export const translations: Record<Language, TranslationBundle> = {
     ui: {
       exploreWork: "Lihat karya saya",
       viewCertificate: "Lihat Sertifikat (PDF)",
+      viewTranscript: "Lihat Transkrip (PDF)",
       downloadPdf: "Unduh PDF",
       verifyBadge: "Verifikasi Lencana",
       issued: "Diterbitkan",
@@ -432,6 +435,16 @@ export const translations: Record<Language, TranslationBundle> = {
     ],
     certifications: [
       {
+        id: "ai-agent-for-data-analysis",
+        issuer: "IBM SkillsBuild × Hacktiv8 Indonesia",
+        title: "AI Agent for Data Analysis",
+        localTitle: "IBM SkillsBuild University Education",
+        level: "Skor Akhir: 90.40",
+        issued: "22 Desember 2026",
+        description:
+          "Menyelesaikan program kolaborasi IBM SkillsBuild University Education dan Hacktiv8 yang mencakup klasifikasi data, pengembangan AI agent, orkestrasi alur kerja, serta prototipe proyek akhir end-to-end.",
+      },
+      {
         id: "getting-started-with-data",
         issuer: "IBM SkillsBuild",
         title: "Getting Started with Data",
@@ -500,6 +513,7 @@ export const translations: Record<Language, TranslationBundle> = {
     ui: {
       exploreWork: "浏览我的作品",
       viewCertificate: "查看证书 (PDF)",
+      viewTranscript: "查看成绩单 (PDF)",
       downloadPdf: "下载 PDF",
       verifyBadge: "验证徽章",
       issued: "颁发日期",
@@ -672,6 +686,16 @@ export const translations: Record<Language, TranslationBundle> = {
       },
     ],
     certifications: [
+      {
+        id: "ai-agent-for-data-analysis",
+        issuer: "IBM SkillsBuild × Hacktiv8 Indonesia",
+        title: "AI Agent for Data Analysis",
+        localTitle: "IBM SkillsBuild University Education",
+        level: "最终成绩：90.40",
+        issued: "2026年12月22日",
+        description:
+          "完成 IBM SkillsBuild University Education 与 Hacktiv8 联合项目，涵盖数据分类、AI 智能体开发、工作流编排及端到端结业原型项目。",
+      },
       {
         id: "getting-started-with-data",
         issuer: "IBM SkillsBuild",
